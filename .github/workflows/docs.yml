@@ -1,0 +1,69 @@
+name: Docs
+
+# Builds the docs website and publishes it:
+#
+#   master                             the website itself
+#   feature*, develop*, release*       a preview under preview/<branch>/
+#   pull request                       nothing, the docs are only checked
+#   a deleted branch                   its preview goes away
+#
+# GitHub replaces the whole website every time, so each run publishes all of it.
+# The rules for master, develop* and release* need this before they accept a pull
+# request, so it also runs when the docs didn't change.
+on:
+  push:
+    branches: ["feature**", "develop**", "release**", "master"]
+  pull_request:
+  delete:
+
+# Each job asks for what it needs.
+permissions: {}
+
+# One at a time, so an older website can't replace a newer one. The others wait
+# their turn, because a pull request needs its own commit to be published.
+concurrency:
+  group: docs-${{ github.event_name == 'pull_request' && github.ref || 'website' }}
+  queue: max
+
+jobs:
+  build:
+    name: Build docs
+    if: github.event_name != 'delete' || github.event.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the website has a preview of every branch
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Check these docs
+        run: scripts/docs.sh
+      - name: Build the website with all previews
+        if: github.event_name != 'pull_request'
+        run: scripts/docs.sh website
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.event_name != 'pull_request'
+        with:
+          path: build/website
+
+  publish:
+    name: Publish docs
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write # to publish the website
+      id-token: write # to prove to Pages that this workflow built it
+    environment:
+      name: github-pages
+      # GitHub links to this from the pull request.
+      url: ${{ steps.deploy.outputs.page_url }}${{ github.event_name == 'push' && github.ref_name != 'master' && format('preview/{0}/', github.ref_name) || '' }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deploy

@@ -19,6 +19,7 @@ scripts/build.sh
 | `scripts/install.sh` | Builds it and copies it to `/Applications` |
 | `scripts/test.sh` | Runs the automated tests. Nothing appears on screen. |
 | `scripts/docs.sh serve` | Shows this website at `http://127.0.0.1:8000` as you edit. Needs Python 3.11 or newer (`brew install python`). |
+| `scripts/docs.sh website` | Builds everything GitHub publishes, with a preview of each branch |
 
 To send your change, see [CONTRIBUTING.md](https://github.com/JayPrIO/picassio-app/blob/master/CONTRIBUTING.md).
 
