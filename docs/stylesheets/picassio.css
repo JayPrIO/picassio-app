@@ -21,6 +21,11 @@
   --picassio-frame: #ffffff24;
 }
 
+/* There is no file to edit: the changelog is written from the releases. */
+.md-content:has(.release-notes) .md-content__button {
+  display: none;
+}
+
 /* Home page */
 .md-typeset .hero {
   margin: 1.5rem 0 2.5rem;

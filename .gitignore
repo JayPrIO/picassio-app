@@ -3,3 +3,4 @@ build/
 .swiftpm/
 .DS_Store
 zensical.preview.toml
+docs/changelog.md

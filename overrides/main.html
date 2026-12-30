@@ -1,11 +1,12 @@
 {% extends "base.html" %}
 
-{# Previews of branches say so, and link to the same website without them. #}
+{# Previews of branches say so, and link to the same website without them. The
+   dashes remove spaces, because even a space would show an empty notice. #}
 {% block announce %}
-  {% if config.extra.preview %}
+  {%- if config.extra.preview -%}
     Preview of <strong>{{ config.extra.preview | e }}</strong>, which isn't released yet.
     <a href="/">See the current docs</a>
-  {% endif %}
+  {%- endif -%}
 {% endblock %}
 
 {# What people see when someone shares a link to a page. #}

@@ -30,7 +30,7 @@ To send your change, see [CONTRIBUTING.md](https://github.com/JayPrIO/picassio-a
 | `Sources/PicassioKit` | Folders, decoding, edits, saving and slideshow timing. No interface code. |
 | `Sources/Picassio` | The window, canvas, controls and menus |
 | `Tests` | Tests for both. They create their own photos. |
-| `docs` | This website. Add new pages to `nav` in `zensical.toml`. |
+| `docs` | This website. Add new pages to `nav` in `zensical.toml`. The changelog is written from the releases on GitHub. |
 | `scripts` | Everything the pipeline runs, so you can run it too |
 
 ## Change the icon

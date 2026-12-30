@@ -6,6 +6,8 @@ name: Docs
 #   feature*, develop*, release*       a preview under preview/<branch>/
 #   pull request                       nothing, the docs are only checked
 #   a deleted branch                   its preview goes away
+#   a new release                      the changelog gets its notes. The Pipeline
+#                                      workflow starts this one when it's done
 #
 # GitHub replaces the whole website every time, so each run publishes all of it.
 # The rules for master, develop* and release* need this before they accept a pull
@@ -15,6 +17,7 @@ on:
     branches: ["feature**", "develop**", "release**", "master"]
   pull_request:
   delete:
+  workflow_dispatch: # also for you, after changing the notes of a release
 
 # Each job asks for what it needs.
 permissions: {}
@@ -33,6 +36,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+    env:
+      GH_TOKEN: ${{ github.token }} # to read the releases for the changelog
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

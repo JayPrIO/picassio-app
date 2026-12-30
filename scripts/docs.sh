@@ -11,6 +11,7 @@
 #   PREVIEW=feature/x    builds docs/ as the preview of that branch
 #   PYTHON               a Python that isn't called python3
 #   DOCS_TOOLS           where the tools go (default: build/docs-tools)
+#   GH_TOKEN             lets GitHub answer more often. The changelog comes from there
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tools="${DOCS_TOOLS:-build/docs-tools}"
@@ -43,6 +44,7 @@ add_branch() {
 
 case "${1:-build}" in
     serve)
+        "$tools/bin/python" scripts/changelog.py
         exec "$tools/bin/zensical" serve --dev-addr 127.0.0.1:8000
         ;;
     website)
@@ -60,6 +62,7 @@ case "${1:-build}" in
         git worktree prune
         ;;
     build)
+        "$tools/bin/python" scripts/changelog.py
         config=zensical.toml
         if [[ -n "${PREVIEW:-}" ]]; then
             # The same site at another address. overrides/main.html adds a notice.
