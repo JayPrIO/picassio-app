@@ -1,16 +1,41 @@
+---
+description: Install Picassio on a Mac with Homebrew, as a download or from source, and open it for the first time.
+---
+
 # Install
 
-Picassio needs macOS 15 or later. It is built for both Apple silicon and Intel Macs, but has only been tested on Apple silicon so far.
+Picassio needs macOS 15 or later. It's built for both Apple silicon and Intel Macs, but has only been tested on Apple silicon so far.
 
-## With Homebrew
+=== ":lucide-package: Homebrew"
 
-```bash
-brew install --cask jayprio/picassio/picassio
-```
+    ```bash
+    brew install --cask jayprio/picassio/picassio
+    ```
 
-Use the full name, as above: it tells [Homebrew](https://brew.sh) which tap to add and that you trust this app.
+    Use the full name, as above. It tells [Homebrew](https://brew.sh) which tap to add and that you trust this app.
 
-### The first time you open it
+=== ":lucide-download: Download"
+
+    1. Download the zip from the [latest release](https://github.com/JayPrIO/picassio-app/releases/latest).
+    2. Unzip it and move Picassio to **Applications**.
+
+    The [Releases page](https://github.com/JayPrIO/picassio-app/releases) has every version, including test versions marked *Pre-release*.
+
+=== ":lucide-hammer: From source"
+
+    You need Apple's Command Line Tools (`xcode-select --install`) or Xcode.
+
+    ```bash
+    git clone https://github.com/JayPrIO/picassio-app.git
+    cd picassio-app
+    scripts/install.sh
+    ```
+
+    This builds the app and copies it to `/Applications`. To install somewhere else, name the folder: `scripts/install.sh ~/Applications`.
+
+    macOS doesn't block an app you built yourself, so you can skip the next step.
+
+## Open it the first time
 
 Picassio isn't notarized by Apple, so macOS blocks it once:
 
@@ -18,38 +43,36 @@ Picassio isn't notarized by Apple, so macOS blocks it once:
 2. Open **System Settings > Privacy & Security**, scroll down, and click **Open Anyway** next to Picassio.
 3. Confirm with your password or Touch ID.
 
-The button stays there for about an hour after you try to open the app. macOS may ask again after an update.
+!!! tip "No Open Anyway button?"
 
-### Update or remove
+    It stays there for about an hour after you try to open the app. Open Picassio again to bring it back. macOS may also ask again after an update.
 
-```bash
-brew upgrade --cask picassio
-```
+## Let it see your folders
 
-```bash
-brew uninstall --zap --cask picassio
-```
-
-`--zap` also removes Picassio's settings. Your photos are never touched.
-
-## From the Releases page
-
-Every version is on the [Releases page](https://github.com/JayPrIO/picassio-app/releases), including test versions marked *Pre-release*. Download the zip, unzip it, and move Picassio to Applications. The first-time steps above apply here too.
-
-## From source
-
-You need Apple's Command Line Tools (`xcode-select --install`) or Xcode. In a copy of [the repository](https://github.com/JayPrIO/picassio-app):
-
-```bash
-scripts/install.sh
-```
-
-This builds the app and copies it to `/Applications`. To install somewhere else, name the folder: `scripts/install.sh ~/Applications`. macOS doesn't block an app you built yourself.
+The first time you open a photo from Desktop, Documents or Downloads, macOS asks whether Picassio may read that folder. Without it, Picassio can show only the photo you opened. macOS may ask again after an update.
 
 ## Make it your default viewer
 
-Select a photo in Finder, press ⌘I, choose Picassio under *Open with*, then click *Change All*. Repeat for each file type you use.
+1. Select a photo in Finder and press ++cmd+i++.
+2. Choose Picassio under **Open with**.
+3. Click **Change All**.
 
-## Folder access
+Repeat for each file type you use.
 
-The first time you open a photo from Desktop, Documents or Downloads, macOS asks whether Picassio may read that folder. Without it, Picassio can show only the photo you opened. macOS may ask again after an update.
+## Update or remove
+
+=== "Update"
+
+    ```bash
+    brew upgrade --cask picassio
+    ```
+
+=== "Remove"
+
+    ```bash
+    brew uninstall --zap --cask picassio
+    ```
+
+    `--zap` also removes Picassio's settings. Your photos are never touched.
+
+If you downloaded the app yourself, replace it with the new version or move it to the Trash.

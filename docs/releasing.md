@@ -1,3 +1,7 @@
+---
+description: How Picassio's versions, release pipeline and Homebrew cask work.
+---
+
 # Publish a release
 
 GitHub Actions tests and builds every push and pull request. Where you push decides what gets published:
@@ -14,7 +18,9 @@ The first three numbers come from the `VERSION` file. The last one counts up by 
 
 GitHub ties every release to a tag, so the pipeline also creates tags such as `1.2.0-canary.4`. Only create the plain `1.2.0` tags yourself.
 
-Name extra branches like `develop-photos`, not `develop/photos`. Git can't hold `develop` and `develop/photos` at the same time.
+!!! tip "Naming branches"
+
+    Name extra branches like `develop-photos`, not `develop/photos`. Git can't hold `develop` and `develop/photos` at the same time.
 
 ## Release a version
 

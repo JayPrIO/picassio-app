@@ -1,0 +1,70 @@
+# The docs website. scripts/docs.sh builds it from docs/.
+[project]
+site_name = "Picassio"
+site_description = "A free photo viewer for Mac in the spirit of Google's Picasa. Open one photo and browse the whole folder."
+site_url = "https://jayprio.github.io/picassio-app/"
+site_dir = "build/site"
+repo_url = "https://github.com/JayPrIO/picassio-app"
+repo_name = "JayPrIO/picassio-app"
+edit_uri = "edit/master/docs/"
+copyright = "Copyright &copy; 2026 Jay Prajapati. MIT License."
+extra_css = ["stylesheets/picassio.css"]
+nav = [
+  { "Home" = "index.md" },
+  { "Install" = "install.md" },
+  { "Guide" = [
+    { "View photos" = "viewing.md" },
+    { "Edit, save and export" = "editing.md" },
+    { "Keyboard shortcuts" = "shortcuts.md" },
+    { "Formats" = "formats.md" },
+  ] },
+  { "Help" = "help.md" },
+  { "Development" = [
+    { "Build it yourself" = "develop.md" },
+    { "Publish a release" = "releasing.md" },
+  ] },
+]
+
+[project.theme]
+custom_dir = "overrides"
+logo = "images/icon.png"
+favicon = "images/icon.png"
+font = false # the reader's own system font, so nothing loads from Google
+features = [
+  "content.action.edit",
+  "content.code.copy",
+  "content.tabs.link",
+  "navigation.footer",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[project.theme.icon]
+repo = "fontawesome/brands/github"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"

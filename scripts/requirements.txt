@@ -1,3 +1,2 @@
-# Builds the docs website. Dependabot keeps these up to date.
-mkdocs==1.6.1
-mkdocs-material==9.7.7
+# Builds the docs website. Dependabot keeps this up to date.
+zensical==0.1.8

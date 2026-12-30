@@ -1,0 +1,100 @@
+/* Colors from the app icon: plum hills, a coral sky, an amber sun. */
+:root,
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #6d3f8f;
+  --md-primary-fg-color--light: #8a5bad;
+  --md-primary-fg-color--dark: #302a5c;
+  --md-accent-fg-color: #c2413a;
+  --md-accent-fg-color--transparent: #c2413a1a;
+  --md-typeset-a-color: #6d3f8f;
+  --picassio-frame: #0000001f;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #c9a3e6;
+  --md-primary-fg-color--light: #dcc2f0;
+  --md-primary-fg-color--dark: #302a5c;
+  --md-accent-fg-color: #ff9d7a;
+  --md-accent-fg-color--transparent: #ff9d7a1a;
+  --md-typeset-a-color: #c9a3e6;
+  --picassio-frame: #ffffff24;
+}
+
+/* Home page */
+.md-typeset .hero {
+  margin: 1.5rem 0 2.5rem;
+  text-align: center;
+}
+
+.md-typeset .hero > p > img {
+  display: block;
+  width: 6rem;
+  margin: 0 auto;
+}
+
+/* Both would push the centered text to the left. */
+.md-content:has(.hero) .md-content__button,
+.md-typeset .hero .headerlink {
+  display: none;
+}
+
+.md-content:has(.hero) img.screenshot {
+  width: min(100%, 46rem);
+}
+
+.md-typeset .hero h1 {
+  margin: 0 0 .75rem;
+  color: var(--md-default-fg-color);
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.md-typeset .hero .lead {
+  max-width: 32rem;
+  margin: 0 auto 1.5rem;
+  color: var(--md-default-fg-color--light);
+  font-size: .95rem;
+  text-wrap: pretty;
+}
+
+.md-typeset .hero .md-button {
+  margin: .25rem;
+}
+
+.md-typeset .hero .fine-print {
+  color: var(--md-default-fg-color--light);
+  font-size: .7rem;
+}
+
+/* Screenshots */
+.md-typeset img.screenshot {
+  display: block;
+  margin-inline: auto;
+  border-radius: .6rem;
+  box-shadow: 0 0 0 1px var(--picassio-frame), 0 1.2rem 2.5rem -1rem #302a5c80;
+}
+
+/* Tables that belong together line up. */
+.md-typeset .full-width .md-typeset__table,
+.md-typeset .full-width table:not([class]) {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.md-typeset .full-width th:first-child {
+  width: 35%;
+}
+
+/* The version is worth showing. Remove this once there are stars to show off. */
+.md-source__fact--stars,
+.md-source__fact--forks {
+  display: none;
+}
+
+.md-typeset .yes { color: #2a8a7f; }
+[data-md-color-scheme="slate"] .md-typeset .yes { color: #6fcfc2; }
+.md-typeset .no { color: var(--md-default-fg-color--lighter); }
