@@ -63,7 +63,9 @@ brew install --cask jayprio/picassio/picassio
 
 **Open your photos with it by default:** select a photo in Finder, press <kbd>⌘</kbd><kbd>I</kbd>, choose Picassio under *Open with*, and click **Change All**. Repeat for each file type.
 
-[Updating, removing and building from source →](https://picassio.apps.jaypr.io/install/)
+**Want to try what's next?** Install `jayprio/picassio/picassio@beta` for the almost finished version, or `jayprio/picassio/picassio@canary` for every change as it's built.
+
+[Updating, removing, test versions and building from source →](https://picassio.apps.jaypr.io/install/)
 
 ## Shortcuts
 
