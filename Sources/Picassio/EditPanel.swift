@@ -94,7 +94,8 @@ struct EditPanel: View {
             .contentShape(Rectangle())
             .onTapGesture(count: 2) { set(0); model.endSliderDrag() }
             .help("Double-click to reset")
-            Slider(value: Binding(get: { value }, set: set), in: range) { dragging in
+            // Passing `set` itself crashes the Swift 6.3 compiler, which Xcode 26 has.
+            Slider(value: Binding(get: { value }, set: { set($0) }), in: range) { dragging in
                 if !dragging { model.endSliderDrag() }
             }
             .controlSize(.small)
