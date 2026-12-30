@@ -23,7 +23,7 @@ public struct PhotoFolder: Equatable, Sendable {
             var photos: [URL] = []
             for url in urls {
                 if isDirectory(url) {
-                    do { photos += try list(url) } catch { denied = true }
+                    do { photos += try list(url.resolvingSymlinksInPath()) } catch { denied = true }
                 } else {
                     photos.append(url)
                 }
@@ -32,7 +32,7 @@ public struct PhotoFolder: Equatable, Sendable {
         }
 
         if isDirectory(url) {
-            do { return PhotoFolder(photos: try list(url)) } catch {
+            do { return PhotoFolder(photos: try list(url.resolvingSymlinksInPath())) } catch {
                 return PhotoFolder(photos: [], accessDenied: true)
             }
         }
@@ -77,7 +77,8 @@ public struct PhotoFolder: Equatable, Sendable {
         a.lastPathComponent.localizedStandardCompare(b.lastPathComponent) == .orderedAscending
     }
 
-    private static func isDirectory(_ url: URL) -> Bool {
+    /// True for a link to a folder too.
+    public static func isDirectory(_ url: URL) -> Bool {
         var isDirectory: ObjCBool = false
         return FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory) && isDirectory.boolValue
     }

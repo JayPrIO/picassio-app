@@ -24,6 +24,7 @@ final class PhotoCanvas: NSView {
 
     private(set) var imageSize = CGSize.zero
     private(set) var imageFrame = CGRect.zero
+    private var shownImage: CGImage?
     private var imageLayer = PhotoCanvas.makeImageLayer()
     private let detailLayer = CALayer()
     private var detailArea: CGRect?
@@ -45,7 +46,7 @@ final class PhotoCanvas: NSView {
         setAccessibilityRole(.image)
     }
 
-    @available(*, unavailable) required init?(coder: NSCoder) { fatalError() }
+    @available(*, unavailable) required init?(coder: NSCoder) { fatalError("PhotoCanvas isn’t made from a nib") }
 
     private static func makeImageLayer() -> CALayer {
         let layer = CALayer()
@@ -70,6 +71,7 @@ final class PhotoCanvas: NSView {
             offset = .zero
         }
         imageSize = size
+        shownImage = image
 
         if fade, imageLayer.contents != nil {
             let old = imageLayer
@@ -87,6 +89,7 @@ final class PhotoCanvas: NSView {
     func clear() {
         clearDetail()
         withoutAnimation { imageLayer.contents = nil; imageLayer.shadowOpacity = 0 }
+        shownImage = nil
         imageSize = .zero
         imageFrame = .zero
     }
@@ -191,8 +194,8 @@ final class PhotoCanvas: NSView {
 
     private func requestDetail() {
         detailTask?.cancel()
-        guard let contents = imageLayer.contents, CFGetTypeID(contents as CFTypeRef) == CGImage.typeID else { return }
-        let available = CGFloat((contents as! CGImage).width) / imageSize.width
+        guard let shownImage else { return }
+        let available = CGFloat(shownImage.width) / imageSize.width
         let needed = min(1, currentZoom * pixelsPerPoint)
         let visible = imageFrame.intersection(bounds)
         guard needed > available * 1.05, !visible.isEmpty else { return }

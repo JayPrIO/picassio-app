@@ -16,6 +16,7 @@ Nothing is written until you save. An orange dot marks photos with unsaved edits
 - **Save (⌘S) replaces the original and keeps no backup.** Use Save As (⇧⌘S) to keep both.
 - **RAW, WebP, JPEG XL, PSD, GIF and multi-page files are never replaced.** Save asks for a new file instead.
 - Camera data, location, color profile, Finder tags and the creation date are kept, and so is the HDR layer of most iPhone photos. Portrait depth data is lost when a photo is edited.
+- Small copies of the original picture that some apps and cameras hide in a photo are removed when you edit it, so they can't show what you cropped away.
 - Rotating or flipping a JPEG or HEIC doesn't recompress it.
 
 ## Exporting

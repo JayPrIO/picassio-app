@@ -59,9 +59,7 @@ public enum CropGeometry {
         }
 
         let anchor = Handle(x: -handle.x, y: -handle.y).position(in: rect)
-        // Room to grow from the anchor. An edge handle grows both ways across.
-        let roomX = handle.x > 0 ? 1 - anchor.x : handle.x < 0 ? anchor.x : 2 * min(anchor.x, 1 - anchor.x)
-        let roomY = handle.y > 0 ? 1 - anchor.y : handle.y < 0 ? anchor.y : 2 * min(anchor.y, 1 - anchor.y)
+        let roomX = room(from: anchor.x, toward: handle.x), roomY = room(from: anchor.y, toward: handle.y)
         let wantX = handle.x == 0 ? 0 : max(0, (p.x - anchor.x) * CGFloat(handle.x))
         let wantY = handle.y == 0 ? 0 : max(0, (p.y - anchor.y) * CGFloat(handle.y))
         let width = min(max(wantX, wantY * shape, smallest, smallest * shape), roomX, roomY * shape)
@@ -69,6 +67,15 @@ public enum CropGeometry {
         return CGRect(x: anchor.x + CGFloat(handle.x) * width / 2 - width / 2,
                       y: anchor.y + CGFloat(handle.y) * height / 2 - height / 2,
                       width: width, height: height)
+    }
+
+    /// Room to grow from the anchor. An edge handle grows both ways across.
+    private static func room(from anchor: CGFloat, toward direction: Int) -> CGFloat {
+        switch direction {
+        case 1...: 1 - anchor
+        case ..<0: anchor
+        default: 2 * min(anchor, 1 - anchor)
+        }
     }
 
     /// The largest rectangle of a shape with the same center, no bigger than needed.

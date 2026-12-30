@@ -16,6 +16,16 @@ import Testing
         #expect(!v.model.isPlaying)
     }
 
+    @Test(arguments: [0, 2]) func openingALinkToAFolderShowsItsPhotos(_ count: Int) async throws {
+        let v = try Viewer(photos: count); defer { v.close() }
+        let link = FileManager.default.temporaryDirectory.appendingPathComponent("picassio-link-\(UUID().uuidString)")
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: v.folder)
+        defer { try? FileManager.default.removeItem(at: link) }
+        await v.model.open([link])
+        #expect(v.model.photos.count == count && v.model.index == 0 && !v.model.accessDenied)
+        if count > 0 { #expect(v.name == "IMG_1.jpg") } else { #expect(v.model.stage == .empty) }
+    }
+
     @Test func slideshowStartsHereAndLoops() async throws {
         let v = try Viewer(photos: 3); defer { v.close() }
         try await v.open("IMG_2.jpg")

@@ -31,6 +31,16 @@ import Testing
         #expect(result.startIndex == 0)
     }
 
+    @Test func aLinkToAFolderOpensLikeTheFolder() throws {
+        let folder = try TestFolder(), elsewhere = try TestFolder()
+        for name in ["b.jpg", "a.png"] { try folder.touch(name) }
+        let link = elsewhere.file("link")
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: folder.url)
+        let result = PhotoFolder.opening([link])
+        #expect(result.photos.map(\.lastPathComponent) == ["a.png", "b.jpg"])
+        #expect(!result.accessDenied)
+    }
+
     @Test func aPhotoWithoutAnExtensionIsStillShown() throws {
         let folder = try TestFolder()
         for name in ["a.jpg", "photo", "z.jpg"] { try folder.touch(name) }

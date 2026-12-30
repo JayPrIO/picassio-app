@@ -112,8 +112,14 @@ struct HoverButtonStyle: ButtonStyle {
         @Environment(\.isEnabled) private var isEnabled
         var body: some View {
             configuration.label
-                .opacity(isEnabled ? (configuration.isPressed ? 0.6 : hovering ? 1 : 0.8) : 0.3)
+                .opacity(opacity)
                 .onHover { hovering = $0 }
+        }
+
+        private var opacity: Double {
+            if !isEnabled { return 0.3 }
+            if configuration.isPressed { return 0.6 }
+            return hovering ? 1 : 0.8
         }
     }
 }

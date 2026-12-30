@@ -15,7 +15,7 @@ public final class ImageLoader: Sendable {
         let key = Self.key(url, maxPixel)
         if let hit = thumbnails[key] { return hit }
         let image = try? await thumbnailQueue.run { try PhotoFile(url).thumbnail(maxPixel: maxPixel) }
-        guard let image = image ?? nil else { return nil }
+        guard let image else { return nil }
         thumbnails.set(image, for: key, bytes: image.bytesPerRow * image.height)
         return image
     }
@@ -35,8 +35,7 @@ public final class ImageLoader: Sendable {
     /// For RAW files, the camera's embedded preview. Nil for everything else.
     public func embeddedPreview(_ url: URL, maxPixel: Int) async -> PhotoPreview? {
         guard PhotoFile.hasRawExtension(url) else { return nil }
-        let preview = try? await previewQueue.run { try PhotoFile(url).embeddedPreview(maxPixel: maxPixel) }
-        return preview ?? nil
+        return try? await previewQueue.run { try PhotoFile(url).embeddedPreview(maxPixel: maxPixel) }
     }
 
     public func fullImage(_ url: URL) async throws -> CIImage {

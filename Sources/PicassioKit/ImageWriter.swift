@@ -209,6 +209,15 @@ public enum ImageWriter {
         )
     }
 
+    /// Metadata that holds a picture: Adobe's preview, and the original and the
+    /// depth map that some Android cameras add. They would still show what an
+    /// edit removed, such as the part outside a crop.
+    private static let hiddenPictures: Set<[String]> = [
+        ["http://ns.adobe.com/xap/1.0/", "Thumbnails"],
+        ["http://ns.google.com/photos/1.0/image/", "Data"],
+        ["http://ns.google.com/photos/1.0/depthmap/", "Data"],
+    ]
+
     /// Camera, location, caption and rating data. The pixels are now upright,
     /// so the orientation tag goes back to normal.
     private static func metadata(_ file: PhotoFile, size: CGSize) -> CGImageMetadata? {
@@ -217,6 +226,14 @@ public enum ImageWriter {
         CGImageMetadataSetValueMatchingImageProperty(copy, kCGImagePropertyTIFFDictionary, kCGImagePropertyTIFFOrientation, 1 as CFNumber)
         for (key, value) in [(kCGImagePropertyExifPixelXDimension, size.width), (kCGImagePropertyExifPixelYDimension, size.height)] {
             CGImageMetadataSetValueMatchingImageProperty(copy, kCGImagePropertyExifDictionary, key, Int(value) as CFNumber)
+        }
+        for tag in CGImageMetadataCopyTags(copy) as? [CGImageMetadataTag] ?? [] {
+            guard let space = CGImageMetadataTagCopyNamespace(tag) as String?,
+                  let prefix = CGImageMetadataTagCopyPrefix(tag) as String?,
+                  let name = CGImageMetadataTagCopyName(tag) as String?,
+                  hiddenPictures.contains([space, name])
+            else { continue }
+            CGImageMetadataRemoveTagWithPath(copy, nil, "\(prefix):\(name)" as CFString)
         }
         return copy
     }
@@ -230,33 +247,49 @@ public enum ImageWriter {
         return options
     }
 
+    struct GainMapLayout: Equatable {
+        let width: Int, height: Int, rowBytes: Int
+
+        /// Nil unless every row really is inside the data. The numbers come from
+        /// the file, and Core Image reads as far as they say.
+        init?(_ description: [String: Any], byteCount: Int) {
+            let gray8 = 0x4C30_3038 // 'L008'
+            guard description["PixelFormat"] as? Int == gray8,
+                  let width = description["Width"] as? Int, width > 0,
+                  let height = description["Height"] as? Int, height > 0,
+                  let rowBytes = description["BytesPerRow"] as? Int, rowBytes >= width
+            else { return nil }
+            let (needed, overflow) = rowBytes.multipliedReportingOverflow(by: height)
+            guard !overflow, needed <= byteCount else { return nil }
+            (self.width, self.height, self.rowBytes) = (width, height, rowBytes)
+        }
+    }
+
     /// The HDR layer of iPhone photos, turned and cropped like the photo itself.
     private static func gainMap(_ file: PhotoFile, recipe: EditRecipe) -> CFDictionary? {
-        let gray8 = 0x4C30_3038 // 'L008'
         guard var info = CGImageSourceCopyAuxiliaryDataInfoAtIndex(file.source, 0, kCGImageAuxiliaryDataTypeHDRGainMap) as? [CFString: Any],
               let data = info[kCGImageAuxiliaryDataInfoData] as? Data,
-              var layout = info[kCGImageAuxiliaryDataInfoDataDescription] as? [String: Any],
-              layout["PixelFormat"] as? Int == gray8,
-              let width = layout["Width"] as? Int, let height = layout["Height"] as? Int,
-              let rowBytes = layout["BytesPerRow"] as? Int, data.count >= rowBytes * height
+              var description = info[kCGImageAuxiliaryDataInfoDataDescription] as? [String: Any],
+              let layout = GainMapLayout(description, byteCount: data.count)
         else { return nil }
 
-        let source = CIImage(bitmapData: data, bytesPerRow: rowBytes, size: CGSize(width: width, height: height),
+        let source = CIImage(bitmapData: data, bytesPerRow: layout.rowBytes, size: CGSize(width: layout.width, height: layout.height),
                              format: .L8, colorSpace: nil)
         let edited = EditPipeline.geometry(recipe, source.oriented(file.orientation))
         let (newWidth, newHeight) = (Int(edited.extent.width), Int(edited.extent.height))
         // Whole multiples of 16 keep Core Image's row alignment happy.
         let newRowBytes = (newWidth + 15) / 16 * 16
         var pixels = Data(count: newRowBytes * newHeight)
-        pixels.withUnsafeMutableBytes {
-            PhotoRenderer.shared.context.render(edited, toBitmap: $0.baseAddress!, rowBytes: newRowBytes,
+        pixels.withUnsafeMutableBytes { buffer in
+            guard let start = buffer.baseAddress else { return }
+            PhotoRenderer.shared.context.render(edited, toBitmap: start, rowBytes: newRowBytes,
                                                 bounds: edited.extent, format: .L8, colorSpace: nil)
         }
-        layout["Width"] = newWidth
-        layout["Height"] = newHeight
-        layout["BytesPerRow"] = newRowBytes
+        description["Width"] = newWidth
+        description["Height"] = newHeight
+        description["BytesPerRow"] = newRowBytes
         info[kCGImageAuxiliaryDataInfoData] = pixels
-        info[kCGImageAuxiliaryDataInfoDataDescription] = layout
+        info[kCGImageAuxiliaryDataInfoDataDescription] = description
         return info as CFDictionary
     }
 

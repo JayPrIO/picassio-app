@@ -70,7 +70,7 @@ final class ViewerModel {
         self.defaults = defaults
         windowMode = defaults.string(forKey: "windowMode").flatMap(WindowMode.init) ?? .fullScreen
         let saved = defaults.double(forKey: "slideshowInterval")
-        self.slideshow = slideshow ?? Slideshow(interval: saved > 0 ? saved : 3)
+        self.slideshow = slideshow ?? Slideshow(interval: Slideshow.intervals.contains(saved) ? saved : 3)
         self.slideshow.onAdvance = { [weak self] in self?.step(1, fade: true) }
         self.slideshow.onStateChange = { [weak self] in self?.slideshowChanged(playing: $0) }
         canvas.onBackgroundClick = { [weak self] in self?.backgroundClicked() }
@@ -98,7 +98,7 @@ final class ViewerModel {
         slideshow.pause()
         endCrop()
         export = nil
-        let single = urls.count == 1 && !urls[0].hasDirectoryPath && !Self.isDirectory(urls[0]) ? urls[0] : nil
+        let single = urls.count == 1 && !urls[0].hasDirectoryPath && !PhotoFolder.isDirectory(urls[0]) ? urls[0] : nil
         if let single {
             photos = [single]
             accessDenied = false
@@ -107,7 +107,7 @@ final class ViewerModel {
         // Off the main thread: macOS may ask for permission here.
         guard var folder = try? await fileQueue.run({ PhotoFolder.opening(urls) }) else { return }
         if let single {
-            guard current == single, photos.count == 1 else { return }
+            guard current == single, photos.count == 1, folder.photos.indices.contains(folder.startIndex) else { return }
             folder.photos[folder.startIndex] = single
             photos = folder.photos
             index = folder.startIndex
@@ -123,10 +123,6 @@ final class ViewerModel {
                 show(folder.startIndex)
             }
         }
-    }
-
-    private static func isDirectory(_ url: URL) -> Bool {
-        (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) ?? false
     }
 
     // MARK: Moving between photos
@@ -255,7 +251,7 @@ final class ViewerModel {
                 let image = try? await renderQueue.run { PhotoRenderer.shared.render(preview, recipe: recipe) }
                 if visit == self.visit, generation > self.shownGeneration {
                     self.shownGeneration = generation
-                    if let image = image ?? nil {
+                    if let image {
                         let size = EditPipeline.outputSize(recipe, source: preview.fullSize)
                         self.canvas.display(image, size: size, keepZoom: keepZoom, fade: fade)
                     }
@@ -299,7 +295,7 @@ final class ViewerModel {
                 return (image, CGRect(x: output.minX / w, y: 1 - output.maxY / h, width: output.width / w, height: output.height / h))
             }
             guard !Task.isCancelled, let self, self.visit == visit, self.renderGeneration == generation,
-                  let (image, drawn) = result ?? nil else { return }
+                  let (image, drawn) = result else { return }
             self.canvas.showDetail(image, area: drawn)
         }
     }

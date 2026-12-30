@@ -5,12 +5,14 @@ import UniformTypeIdentifiers
 
 public enum PhotoError: LocalizedError, Equatable {
     case unreadable(String)
+    case tooLarge(String)
     case notWritable(String)
     case encodingFailed(String)
 
     public var errorDescription: String? {
         switch self {
         case .unreadable(let name): "“\(name)” can’t be opened as a photo."
+        case .tooLarge(let name): "“\(name)” has too many pixels to open safely."
         case .notWritable(let name): "“\(name)” is locked or read-only."
         case .encodingFailed(let format): "The photo couldn’t be written as \(format)."
         }
@@ -34,15 +36,27 @@ struct PhotoFile {
     let type: UTType
     let properties: [CFString: Any]
 
-    init(_ url: URL) throws {
+    /// A file of a few kilobytes can claim to be enormous and use up all memory
+    /// when decoded. The largest cameras stay below half of this.
+    static let maxPixels: CGFloat = 1_000_000_000
+    private static let readable = Set(CGImageSourceCopyTypeIdentifiers() as? [String] ?? [])
+
+    init(_ url: URL, maxPixels: CGFloat = Self.maxPixels) throws {
         guard let source = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary),
               CGImageSourceGetCount(source) > 0,
               let identifier = CGImageSourceGetType(source) as String?
         else { throw PhotoError.unreadable(url.lastPathComponent) }
+        let type = UTType(identifier) ?? .image
+        // ImageIO goes by content, so a PDF named .jpg would reach the PDF
+        // engine, which is far more exposed than the photo decoders.
+        guard type.conforms(to: .image) || Self.readable.contains(identifier) else {
+            throw PhotoError.unreadable(url.lastPathComponent)
+        }
         self.url = url
         self.source = source
-        type = UTType(identifier) ?? .image
+        self.type = type
         properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any] ?? [:]
+        if let size = fullSize, size.width * size.height > maxPixels { throw PhotoError.tooLarge(url.lastPathComponent) }
     }
 
     /// Some RAW files are read as plain TIFF, so the extension counts too.
@@ -137,7 +151,8 @@ struct PhotoFile {
     }
 
     private func rawImage(scale: CGFloat = 1) -> CIImage? {
-        guard let filter = CIRAWFilter(imageURL: url) else { return nil }
+        guard let filter = CIRAWFilter(imageURL: url),
+              filter.nativeSize.width * filter.nativeSize.height <= Self.maxPixels else { return nil }
         filter.scaleFactor = Float(scale)
         guard let image = filter.outputImage, !image.extent.isEmpty, !image.extent.isInfinite else { return nil }
         return image
