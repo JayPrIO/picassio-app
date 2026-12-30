@@ -11,7 +11,7 @@ GitHub Actions tests and builds every push and pull request. Where you push deci
 | `feature*`, or a pull request | Nothing | |
 | `develop*` | Canary pre-release | `1.2.0-canary.4` |
 | `release*` | Beta pre-release | `1.2.0-beta.2` |
-| `master*` | Stable pre-release, and the docs website if the branch is `master` | `1.2.0-stable.1` |
+| `master*` | Stable pre-release | `1.2.0-stable.1` |
 | Tag `1.2.0` on a `master*` commit | Release | `1.2.0` |
 
 The first three numbers come from the `VERSION` file. The last one counts up by itself.
@@ -37,12 +37,33 @@ The pipeline also refuses a tag that doesn't match `VERSION` or isn't on a `mast
 
 ## Homebrew
 
-[homebrew-picassio](https://github.com/JayPrIO/homebrew-picassio) checks for a new release every hour and updates itself. It only picks up plain versions such as `1.2.0`. To update it right away, open its **Actions** tab, choose **Update cask**, and click **Run workflow**.
+[homebrew-picassio](https://github.com/JayPrIO/homebrew-picassio) checks for new versions every hour and updates itself. To update it right away, open its **Actions** tab, choose **Update casks**, and click **Run workflow**.
+
+| People install | They get the newest of |
+|---|---|
+| `picassio` | Releases |
+| `picassio@beta` | Releases, stable and beta pre-releases |
+| `picassio@canary` | Every version |
+
+For the same number, canary comes before beta, then stable, then the release. So `1.2.0-beta.1` replaces `1.2.0-canary.9`, and `1.2.0` replaces both.
+
+## Docs
+
+The docs are published on every push, each branch at its own address:
+
+| Push to | Address |
+|---|---|
+| `master` | `picassio.apps.jaypr.io` |
+| `feature*`, `develop*`, `release*` | `picassio.apps.jaypr.io/preview/<branch>/` |
+
+So `feature/new-crop` is at `picassio.apps.jaypr.io/preview/feature/new-crop/`. Its pull request links there with **View deployment**. Previews carry a notice, stay out of search engines, and go away when the branch is deleted.
+
+Pull requests from forks and from Dependabot are checked but not published.
 
 ## Set up GitHub once
 
 1. Create two public repositories, `picassio-app` and `homebrew-picassio`, and push the matching folder to each.
 2. In `picassio-app`, make `master` the default branch.
-3. In `picassio-app`, open **Settings > Pages** and set **Source** to **GitHub Actions**. Do this before the first push to `master`, or rerun the *Publish docs* job afterwards.
+3. In `picassio-app`, open **Settings > Pages** and set **Source** to **GitHub Actions**. Do this before the first push to `master`, or rerun the *Docs* workflow afterwards. Under **Settings > Environments > github-pages**, allow `feature*`, `develop*` and `release*` branches too, or they get no preview.
 4. To use a custom domain, add a `CNAME` record for it that points to `jayprio.github.io`. Enter the domain under **Settings > Pages > Custom domain**, turn on **Enforce HTTPS**, and set `site_url` in `zensical.toml` to match. GitHub then redirects the old address.
 5. In `picassio-app`, open **Settings > Advanced Security** and turn on **Private vulnerability reporting**. `SECURITY.md` sends people there.

@@ -12,6 +12,7 @@
 
 [data-md-color-scheme="slate"] {
   --md-primary-fg-color: #c9a3e6;
+  --md-primary-bg-color: #1d1230; /* text on buttons */
   --md-primary-fg-color--light: #dcc2f0;
   --md-primary-fg-color--dark: #302a5c;
   --md-accent-fg-color: #ff9d7a;

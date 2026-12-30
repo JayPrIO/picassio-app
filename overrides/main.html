@@ -1,7 +1,16 @@
 {% extends "base.html" %}
 
+{# Previews of branches say so, and link to the same website without them. #}
+{% block announce %}
+  {% if config.extra.preview %}
+    Preview of <strong>{{ config.extra.preview | e }}</strong>, which isn't released yet.
+    <a href="/">See the current docs</a>
+  {% endif %}
+{% endblock %}
+
 {# What people see when someone shares a link to a page. #}
 {% block extrahead %}
+  {% if config.extra.preview %}<meta name="robots" content="noindex">{% endif %}
   {% set title = page.title ~ " - Picassio" if page.title and not page.is_homepage else "Picassio, a photo viewer for Mac" %}
   {% set description = page.meta.description if page.meta and page.meta.description else config.site_description %}
   <meta property="og:type" content="website">
