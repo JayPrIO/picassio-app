@@ -23,7 +23,7 @@ permissions: {}
 jobs:
   app:
     name: App
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 45
     permissions:
       contents: write # to publish the release. Pull requests from forks can only read.

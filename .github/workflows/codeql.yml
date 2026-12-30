@@ -27,8 +27,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # CodeQL understands Swift up to 6.3, so this uses Xcode 26, while the
-          # pipeline builds the app with Xcode 27.
+          # CodeQL understands Swift up to 6.3, which is in Xcode 26. Check that it
+          # knows a newer Swift before moving this to newer Macs.
           - language: swift
             build-mode: manual
             runner: macos-26
