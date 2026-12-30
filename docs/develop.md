@@ -1,6 +1,6 @@
 # Build it yourself
 
-You need Apple's Command Line Tools (`xcode-select --install`) or Xcode. There are no other dependencies.
+You need Apple's Command Line Tools (`xcode-select --install`) or Xcode. There are no other dependencies. To send your change, see [CONTRIBUTING.md](https://github.com/JayPrIO/picassio-app/blob/master/CONTRIBUTING.md).
 
 | Command | What it does |
 |---|---|

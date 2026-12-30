@@ -1,10 +1,10 @@
 # Publish a release
 
-GitHub Actions tests and builds every push. Where you push decides what gets published:
+GitHub Actions tests and builds every push and pull request. Where you push decides what gets published:
 
 | Push to | Publishes | Example |
 |---|---|---|
-| `feature*` | Nothing | |
+| `feature*`, or a pull request | Nothing | |
 | `develop*` | Canary pre-release | `1.2.0-canary.4` |
 | `release*` | Beta pre-release | `1.2.0-beta.2` |
 | `master*` | Stable pre-release, and the docs website if the branch is `master` | `1.2.0-stable.1` |
@@ -38,3 +38,4 @@ The pipeline also refuses a tag that doesn't match `VERSION` or isn't on a `mast
 1. Create two public repositories, `picassio-app` and `homebrew-picassio`, and push the matching folder to each.
 2. In `picassio-app`, make `master` the default branch.
 3. In `picassio-app`, open **Settings > Pages** and set **Source** to **GitHub Actions**. Do this before the first push to `master`, or rerun the *Publish docs* job afterwards.
+4. In `picassio-app`, open **Settings > Advanced Security** and turn on **Private vulnerability reporting**. `SECURITY.md` sends people there.

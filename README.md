@@ -121,7 +121,7 @@ Notarizing needs a paid Apple developer account, which this project doesn't have
 <summary><b>Does it work on Intel Macs?</b></summary>
 <br>
 
-It's built for both Apple silicon and Intel, but has only been tested on Apple silicon. If you try it on an Intel Mac, [tell us how it went](https://github.com/JayPrIO/picassio-app/issues/new).
+It's built for both Apple silicon and Intel, but has only been tested on Apple silicon. If you try it on an Intel Mac, [tell us how it went](https://github.com/JayPrIO/picassio-app/issues/new/choose).
 </details>
 
 <details>
@@ -134,7 +134,7 @@ No. Picassio is a new app inspired by Picasa's viewer. It isn't connected to or 
 ## Help make it better
 
 - ⭐ **Star the repo** if you like it, so more people can find it.
-- 🐞 **[Report a problem or suggest a feature](https://github.com/JayPrIO/picassio-app/issues/new).** For a photo that won't open, include its format and camera model.
+- 🐞 **[Report a problem or suggest a feature](https://github.com/JayPrIO/picassio-app/issues/new/choose).** For a photo that won't open, include its format and camera model. Found a security problem? [Report it privately](SECURITY.md).
 - 🛠️ **Send a pull request.** You only need Apple's Command Line Tools:
 
 ```bash
@@ -144,7 +144,7 @@ scripts/test.sh    # runs the tests, with nothing on screen
 scripts/build.sh   # builds build/Picassio.app
 ```
 
-The [development guide](https://jayprio.github.io/picassio-app/develop/) explains how the code is laid out.
+[CONTRIBUTING.md](CONTRIBUTING.md) has the steps, and the [development guide](https://jayprio.github.io/picassio-app/develop/) explains how the code is laid out.
 
 ## License
 

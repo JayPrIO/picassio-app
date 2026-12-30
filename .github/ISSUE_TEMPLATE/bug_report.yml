@@ -1,0 +1,54 @@
+name: Problem
+description: Something doesn't work the way it should
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Also say what you expected. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen?
+      placeholder: |
+        1. Open a photo
+        2. Press E
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Picassio version
+      description: In the menu bar, choose Picassio > About Picassio.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: In the Apple menu, choose About This Mac.
+      placeholder: "26.6"
+    validations:
+      required: true
+  - type: dropdown
+    id: mac
+    attributes:
+      label: Mac
+      options:
+        - Apple silicon
+        - Intel
+    validations:
+      required: true
+  - type: input
+    id: photo
+    attributes:
+      label: Photo format and camera
+      description: >-
+        If it's about a certain photo. Issues are public, so remove the
+        location from a photo before you attach it.
+      placeholder: ARW from a Sony A7 IV
