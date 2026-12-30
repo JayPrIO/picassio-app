@@ -1,0 +1,102 @@
+name: Pipeline
+
+# Every push is tested and built. What gets published depends on where it was
+# pushed (the rules are in scripts/version.sh):
+#
+#   feature*                nothing
+#   develop*                x.y.z-canary.n   pre-release
+#   release*                x.y.z-beta.n     pre-release
+#   master*                 x.y.z-stable.n   pre-release
+#   tag x.y.z on master*    x.y.z            release, the one Homebrew installs
+#
+# The docs website is published from master.
+on:
+  push:
+    branches: ["feature**", "develop**", "release**", "master**"]
+    tags: ["[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    name: App
+    runs-on: xcode-27
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    # One publishing run at a time per channel, so two pushes can't take the
+    # same number. On feature branches a new push replaces the running one.
+    concurrency:
+      group: app-${{ startsWith(github.ref_name, 'develop') && 'canary' || startsWith(github.ref_name, 'release') && 'beta' || startsWith(github.ref_name, 'master') && 'stable' || github.ref }}
+      cancel-in-progress: ${{ startsWith(github.ref_name, 'feature') }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # version.sh needs all branches and tags
+
+      - name: Work out the version
+        run: |
+          version="$(scripts/version.sh "$GITHUB_REF_TYPE" "$GITHUB_REF_NAME")"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "${version:-Nothing} to publish" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Test
+        run: scripts/test.sh
+
+      - name: Build
+        env:
+          ARCHS: arm64 x86_64
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: scripts/build.sh
+
+      - name: Publish the release
+        if: env.VERSION != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip="build/Picassio-$VERSION.zip"
+          ditto -c -k --norsrc --keepParent build/Picassio.app "$zip"
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            kind=--latest
+          else
+            kind=--prerelease
+            git tag "$VERSION"
+            git push origin "refs/tags/$VERSION"
+          fi
+          gh release create "$VERSION" "$zip" --verify-tag "$kind" --title "Picassio $VERSION" --generate-notes
+
+  docs:
+    name: Docs
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Build the website
+        run: scripts/docs.sh
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref_name == 'master'
+        with:
+          path: build/site
+
+  publish-docs:
+    name: Publish docs
+    needs: docs
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deploy
