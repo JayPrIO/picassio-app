@@ -19,6 +19,7 @@ nav = [
     { "Formats" = "formats.md" },
   ] },
   { "Help" = "help.md" },
+  { "Changelog" = "changelog.md" }, # written by scripts/changelog.py
   { "Development" = [
     { "Build it yourself" = "develop.md" },
     { "Publish a release" = "releasing.md" },

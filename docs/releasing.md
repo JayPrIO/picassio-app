@@ -31,9 +31,25 @@ GitHub ties every release to a tag, so the pipeline also creates tags such as `1
     git tag 1.2.0 && git push origin 1.2.0
     ```
 
-3. On `develop`, raise the number in `VERSION`. Until you do, the pipeline refuses to publish more builds of a version that is already out.
+3. Read the notes on the new release. If you change them, [update the changelog](#changelog) too.
+4. On `develop`, raise the number in `VERSION`. Until you do, the pipeline refuses to publish more builds of a version that is already out.
 
 The pipeline also refuses a tag that doesn't match `VERSION` or isn't on a `master*` branch.
+
+## Changelog
+
+The [changelog](changelog.md) shows the notes of every full release. It updates by itself a few minutes after the release is published.
+
+GitHub writes the notes from the titles of the pull requests merged since the last full release, so give pull requests titles that users understand. These labels sort them:
+
+| Label | Listed under |
+|---|---|
+| `enhancement` | New |
+| `bug` | Fixed |
+| None of these | Also changed |
+| `documentation` or `dependencies` | Left out |
+
+To change an entry, edit the notes on the [Releases page](https://github.com/JayPrIO/picassio-app/releases). Then open **Actions > Docs** and click **Run workflow**.
 
 ## Homebrew
 

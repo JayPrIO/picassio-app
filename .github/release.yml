@@ -1,0 +1,11 @@
+# How GitHub writes the notes of a release, which the changelog in the docs shows.
+changelog:
+  exclude:
+    labels: [documentation, dependencies]
+  categories:
+    - title: New
+      labels: [enhancement]
+    - title: Fixed
+      labels: [bug]
+    - title: Also changed
+      labels: ["*"]

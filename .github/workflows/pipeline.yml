@@ -63,10 +63,28 @@ jobs:
           ditto -c -k --norsrc --keepParent build/Picassio.app "$zip"
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
             kind=--latest
+            # List everything since the release before this one, not since the last
+            # test version. The changelog in the docs shows these notes.
+            if previous="$(git describe --tags --abbrev=0 --exclude '*-*' HEAD^)"; then
+              since=(--notes-start-tag "$previous")
+            fi
           else
             kind=--prerelease
             gh auth setup-git
             git tag "$VERSION"
             git push origin "refs/tags/$VERSION"
           fi
-          gh release create "$VERSION" "$zip" --verify-tag "$kind" --title "Picassio $VERSION" --generate-notes
+          gh release create "$VERSION" "$zip" --verify-tag "$kind" --title "Picassio $VERSION" --generate-notes "${since[@]}"
+
+  changelog:
+    name: Update the changelog
+    needs: app
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # to start the Docs workflow
+    steps:
+      - run: gh workflow run docs.yml --repo "$GITHUB_REPOSITORY" --ref master
+        env:
+          GH_TOKEN: ${{ github.token }}

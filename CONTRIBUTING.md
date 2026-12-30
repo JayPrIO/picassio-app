@@ -31,5 +31,6 @@ GitHub then tests and builds your change, and scans it for security problems. If
 - Nothing may write to a photo until the user saves.
 - Leave the `VERSION` file alone. Maintainers raise it when they release.
 - If your change affects how the app works, update the pages in `docs` too.
+- Give your pull request a title that users understand, because it goes in the changelog.
 
 Your contribution is released under the [MIT License](LICENSE).
