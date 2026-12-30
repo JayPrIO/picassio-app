@@ -1,0 +1,26 @@
+# Opens pull requests when something the project uses has a newer version. The
+# app itself has no dependencies. If it gets one, add the "swift" ecosystem.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Waits a week, so a hijacked release is usually caught before it gets here.
+    # Security fixes don't wait.
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # The tools that build the docs website.
+  - package-ecosystem: pip
+    directory: /scripts
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      docs-tools:
+        patterns: ["*"]

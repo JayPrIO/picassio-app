@@ -4,10 +4,14 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tools=build/docs-tools
-export NO_MKDOCS_2_WARNING=1 # the version is pinned below
-if [[ ! -x "$tools/bin/mkdocs" ]]; then
+export NO_MKDOCS_2_WARNING=1 # the version is pinned in requirements.txt
+# Installs the tools the first time, and again when their versions change.
+if ! cmp -s scripts/requirements.txt "$tools/requirements.txt"; then
+    rm -rf "$tools"
     python3 -m venv "$tools"
-    "$tools/bin/pip" install --quiet --no-cache-dir --disable-pip-version-check mkdocs==1.6.1 mkdocs-material==9.7.7
+    # Ready-made packages only, so installing one never runs its code.
+    "$tools/bin/pip" install --quiet --no-cache-dir --disable-pip-version-check --only-binary=:all: -r scripts/requirements.txt
+    cp scripts/requirements.txt "$tools/"
 fi
 if [[ "${1:-build}" == serve ]]; then
     exec "$tools/bin/mkdocs" serve

@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Sourced by the other scripts. Picks an SDK that can compile SwiftUI.
 #
 # In the macOS 27 SDK, SwiftUI's @State is a macro whose plugin ships only with

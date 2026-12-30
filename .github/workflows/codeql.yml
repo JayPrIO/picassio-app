@@ -1,0 +1,54 @@
+name: CodeQL
+
+# Looks for security problems in the Swift code and in these workflows. Results
+# are in the repository's Security tab, under Code scanning.
+on:
+  push:
+    branches: ["develop**", "release**", "master**"]
+  pull_request:
+  schedule:
+    - cron: "41 4 * * 1" # Mondays, because the rules improve over time
+
+permissions: {}
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      security-events: write # to report the results
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # CodeQL understands Swift up to 6.3, so this uses Xcode 26, while the
+          # pipeline builds the app with Xcode 27.
+          - language: swift
+            build-mode: manual
+            runner: macos-26
+          - language: actions
+            build-mode: none
+            runner: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          queries: security-extended
+      - name: Build
+        if: matrix.build-mode == 'manual'
+        env:
+          CONFIG: debug
+        run: scripts/build.sh
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: /language:${{ matrix.language }}
