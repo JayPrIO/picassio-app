@@ -85,7 +85,7 @@ You can also pinch or use the mouse wheel to zoom, and drag to move around. [All
 | **Opens** | JPEG, PNG, HEIC, AVIF, TIFF, WebP, JPEG XL, GIF (first frame), PSD, BMP, and RAW files such as ARW, CR2, CR3, NEF, RAF, ORF, RW2 and DNG |
 | **Saves and exports** | JPEG, PNG, HEIC, AVIF, TIFF |
 
-RAW support depends on the cameras macOS knows. For other cameras, Picassio shows the preview stored in the file, if there is one.
+RAW support depends on the cameras macOS knows. For other cameras, Picassio shows the preview stored in the file, if there is one. It hasn't been tested with real camera files yet, so [reports are welcome](https://github.com/JayPrIO/picassio-app/issues/new).
 
 ## FAQ
 
