@@ -4,7 +4,9 @@ import ImageIO
 import Testing
 @testable import PicassioKit
 
-@Suite struct WriterTests {
+/// One at a time: the AVIF encoder waits for a free thread in Swift's task pool,
+/// and on a Mac with few cores these tests could take them all and hang.
+@Suite(.serialized) struct WriterTests {
     private var turned: EditRecipe { var r = EditRecipe(); r.orientation.rotateClockwise(); return r }
     private var adjusted: EditRecipe {
         var r = EditRecipe()

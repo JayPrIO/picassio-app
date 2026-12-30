@@ -13,9 +13,12 @@ import Testing
             && photo.minY >= canvas.insets.bottom - 1 && photo.maxY <= canvas.bounds.height - canvas.insets.top + 1
     }
 
+    /// Stays within the screen's height, as macOS does. GitHub's Macs have only 768 points.
     private func resize(_ v: Viewer, _ width: CGFloat, _ height: CGFloat) async throws {
-        v.window.setContentSize(CGSize(width: width, height: height))
-        try await v.until("canvas resized") { v.model.canvas.bounds.size == CGSize(width: width, height: height) }
+        let titleBar = v.window.frame.height - v.window.contentLayoutRect.height
+        let size = CGSize(width: width, height: min(height, screen.visibleFrame.height - titleBar))
+        v.window.setContentSize(size)
+        try await v.until("canvas resized to \(size)") { v.model.canvas.bounds.size == size }
     }
 
     @Test func startsInFullScreenAndSwitchesWithF() async throws {
@@ -38,7 +41,7 @@ import Testing
     @Test func remembersTheModeAndTheWindowFrame() async throws {
         let v = try Viewer(photos: 1, mode: .window); defer { v.close() }
         let area = screen.visibleFrame
-        let frame = NSRect(x: area.minX + 60, y: area.minY + 50, width: 900, height: 640)
+        let frame = NSRect(x: area.minX + 60, y: area.minY + 50, width: 800, height: 560)
         v.window.setFrame(frame, display: false)
         v.press("f")
         v.press("f")
