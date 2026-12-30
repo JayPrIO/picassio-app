@@ -44,4 +44,5 @@ The pipeline also refuses a tag that doesn't match `VERSION` or isn't on a `mast
 1. Create two public repositories, `picassio-app` and `homebrew-picassio`, and push the matching folder to each.
 2. In `picassio-app`, make `master` the default branch.
 3. In `picassio-app`, open **Settings > Pages** and set **Source** to **GitHub Actions**. Do this before the first push to `master`, or rerun the *Publish docs* job afterwards.
-4. In `picassio-app`, open **Settings > Advanced Security** and turn on **Private vulnerability reporting**. `SECURITY.md` sends people there.
+4. To use a custom domain, add a `CNAME` record for it that points to `jayprio.github.io`. Enter the domain under **Settings > Pages > Custom domain**, turn on **Enforce HTTPS**, and set `site_url` in `zensical.toml` to match. GitHub then redirects the old address.
+5. In `picassio-app`, open **Settings > Advanced Security** and turn on **Private vulnerability reporting**. `SECURITY.md` sends people there.

@@ -13,7 +13,7 @@ Issues are public, and photos often contain the place where they were taken. Rem
 For anything bigger than a small fix, open an issue first so we can agree on it before you spend time on it.
 
 1. Fork the repository and make a branch from `master`.
-2. Make your change. The [development guide](https://jayprio.github.io/picassio-app/develop/) explains how the code is laid out.
+2. Make your change. The [development guide](https://picassio.apps.jaypr.io/develop/) explains how the code is laid out.
 3. Add a test for it, and run them all:
 
     ```bash

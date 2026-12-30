@@ -13,7 +13,7 @@ A free, open-source photo viewer for Mac, inspired by Google's Picasa Photo View
 ![macOS 15 or later](https://img.shields.io/badge/macOS-15%2B-555)
 [![MIT license](https://img.shields.io/github/license/JayPrIO/picassio-app?color=555)](LICENSE)
 
-[**Install**](#install) · [**Features**](#features) · [**Shortcuts**](#shortcuts) · [**FAQ**](#faq) · [**Documentation**](https://jayprio.github.io/picassio-app/)
+[**Install**](#install) · [**Features**](#features) · [**Shortcuts**](#shortcuts) · [**FAQ**](#faq) · [**Documentation**](https://picassio.apps.jaypr.io/)
 
 <img src="docs/images/viewer.png" width="860" alt="Picassio showing a photo in a window, with thumbnails, slideshow and zoom controls below it">
 
@@ -63,7 +63,7 @@ brew install --cask jayprio/picassio/picassio
 
 **Open your photos with it by default:** select a photo in Finder, press <kbd>⌘</kbd><kbd>I</kbd>, choose Picassio under *Open with*, and click **Change All**. Repeat for each file type.
 
-[Updating, removing and building from source →](https://jayprio.github.io/picassio-app/install/)
+[Updating, removing and building from source →](https://picassio.apps.jaypr.io/install/)
 
 ## Shortcuts
 
@@ -76,7 +76,7 @@ brew install --cask jayprio/picassio/picassio
 | <kbd>F</kbd> | Window / full screen | <kbd>⌘</kbd><kbd>S</kbd> / <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd> | Save / Save As |
 | <kbd>Esc</kbd> | Step back, then close | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>E</kbd> | Export |
 
-You can also pinch or use the mouse wheel to zoom, and drag to move around. [All shortcuts →](https://jayprio.github.io/picassio-app/viewing/)
+You can also pinch or use the mouse wheel to zoom, and drag to move around. [All shortcuts →](https://picassio.apps.jaypr.io/shortcuts/)
 
 ## Formats
 
@@ -93,7 +93,7 @@ RAW support depends on the cameras macOS knows. For other cameras, Picassio show
 <summary><b>Will it change my photos?</b></summary>
 <br>
 
-Only when you save. **Save replaces the original and keeps no backup**, so use Save As to keep both. RAW, WebP, PSD and GIF files are never replaced: Picassio asks for a new file instead. Camera data, location and color profile are kept. [More about saving →](https://jayprio.github.io/picassio-app/editing/)
+Only when you save. **Save replaces the original and keeps no backup**, so use Save As to keep both. RAW, WebP, PSD and GIF files are never replaced: Picassio asks for a new file instead. Camera data, location and color profile are kept. [More about saving →](https://picassio.apps.jaypr.io/editing/)
 </details>
 
 <details>
@@ -114,7 +114,7 @@ To show the other photos in it. macOS protects Desktop, Documents and Downloads,
 <summary><b>Why isn't it notarized?</b></summary>
 <br>
 
-Notarizing needs a paid Apple developer account, which this project doesn't have yet. You can read the code and [build it yourself](https://jayprio.github.io/picassio-app/develop/) instead, and macOS won't block a copy you built.
+Notarizing needs a paid Apple developer account, which this project doesn't have yet. You can read the code and [build it yourself](https://picassio.apps.jaypr.io/develop/) instead, and macOS won't block a copy you built.
 </details>
 
 <details>
@@ -144,7 +144,7 @@ scripts/test.sh    # runs the tests, with nothing on screen
 scripts/build.sh   # builds build/Picassio.app
 ```
 
-[CONTRIBUTING.md](CONTRIBUTING.md) has the steps, and the [development guide](https://jayprio.github.io/picassio-app/develop/) explains how the code is laid out.
+[CONTRIBUTING.md](CONTRIBUTING.md) has the steps, and the [development guide](https://picassio.apps.jaypr.io/develop/) explains how the code is laid out.
 
 ## License
 

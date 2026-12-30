@@ -2,7 +2,7 @@
 [project]
 site_name = "Picassio"
 site_description = "A free photo viewer for Mac in the spirit of Google's Picasa. Open one photo and browse the whole folder."
-site_url = "https://jayprio.github.io/picassio-app/"
+site_url = "https://picassio.apps.jaypr.io/"
 site_dir = "build/site"
 repo_url = "https://github.com/JayPrIO/picassio-app"
 repo_name = "JayPrIO/picassio-app"
